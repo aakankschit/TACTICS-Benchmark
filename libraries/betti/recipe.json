@@ -1,0 +1,24 @@
+{
+  "reaction": "betti",
+  "components": [
+    {
+      "role": "phenols",
+      "pool": "libraries/betti/reagents/betti_reagent_0.smi"
+    },
+    {
+      "role": "aldehydes",
+      "pool": "libraries/betti/reagents/betti_reagent_1.smi"
+    },
+    {
+      "role": "amines",
+      "pool": "libraries/betti/reagents/betti_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}

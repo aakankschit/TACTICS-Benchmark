@@ -2,6 +2,10 @@
 
 Structure-based docking benchmark library -- JNK3 (c-Jun N-terminal kinase 3)
 
+Use the `benchmark` profile for the docking inputs described below. The same card
+offers Walters’s original one-million-combination selection and the full pool of
+13,842 primary amines and 4,214 carboxylic acids. [Amide recipe](recipe.json)
+
 ## Reaction
 
 Reaction id `amide` in the repository-root `reactions.csv`.

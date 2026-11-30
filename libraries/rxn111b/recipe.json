@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn111b",
+  "components": [
+    {
+      "role": "terminal_alkenes",
+      "pool": "libraries/rxn111b/reagents/rxn111b_reagent_0.smi"
+    },
+    {
+      "role": "aryl_bromides",
+      "pool": "libraries/rxn111b/reagents/rxn111b_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

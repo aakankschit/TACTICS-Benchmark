@@ -1,0 +1,24 @@
+{
+  "reaction": "poparov",
+  "components": [
+    {
+      "role": "arylamines",
+      "pool": "libraries/poparov/reagents/poparov_reagent_0.smi"
+    },
+    {
+      "role": "alkenes",
+      "pool": "libraries/poparov/reagents/poparov_reagent_1.smi"
+    },
+    {
+      "role": "aldehydes",
+      "pool": "libraries/poparov/reagents/poparov_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}

@@ -2,6 +2,10 @@
 
 Structure-based docking benchmark library -- JNK3 (c-Jun N-terminal kinase 3)
 
+Use the `benchmark` profile for the 376 × 177 × 300 docking inputs described
+below. The card also offers Walters’s original 100 × 100 × 100 selection and
+the full 376 × 13,842 × 4,214 pool. [Quinazoline recipe](recipe.json)
+
 ## Reaction
 
 Reaction id `quinazoline` in the repository-root `reactions.csv`.

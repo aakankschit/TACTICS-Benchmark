@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn114b",
+  "components": [
+    {
+      "role": "amines_0",
+      "pool": "libraries/rxn114b/reagents/rxn114b_reagent_0.smi"
+    },
+    {
+      "role": "amines_1",
+      "pool": "libraries/rxn114b/reagents/rxn114b_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

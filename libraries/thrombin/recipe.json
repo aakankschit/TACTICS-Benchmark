@@ -1,0 +1,19 @@
+{
+  "reaction": "thrombin",
+  "components": [
+    {
+      "role": "carboxylic_acids",
+      "pool": "libraries/thrombin/reagents/thrombin_reagent_0.smi"
+    },
+    {
+      "role": "amines",
+      "pool": "libraries/thrombin/reagents/thrombin_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

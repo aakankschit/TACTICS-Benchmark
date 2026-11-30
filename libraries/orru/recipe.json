@@ -1,0 +1,24 @@
+{
+  "reaction": "orru",
+  "components": [
+    {
+      "role": "aldehydes",
+      "pool": "libraries/orru/reagents/orru_reagent_0.smi"
+    },
+    {
+      "role": "cyanoesters",
+      "pool": "libraries/orru/reagents/orru_reagent_1.smi"
+    },
+    {
+      "role": "amines",
+      "pool": "libraries/orru/reagents/orru_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}

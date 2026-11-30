@@ -1,0 +1,29 @@
+{
+  "reaction": "quinazoline",
+  "components": [
+    {
+      "role": "aminobenzoic",
+      "pool": "building_blocks/walters/aminobenzoic_ok.smi"
+    },
+    {
+      "role": "primary_amines",
+      "pool": "building_blocks/walters/primary_amines_ok.smi"
+    },
+    {
+      "role": "carboxylic_acids",
+      "pool": "building_blocks/walters/carboxylic_acids_ok.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "libraries/quinazoline/reagents/quinazoline_reagent_0.smi",
+      "libraries/quinazoline/reagents/quinazoline_reagent_1.smi",
+      "libraries/quinazoline/reagents/quinazoline_reagent_2.smi"
+    ],
+    "walters-1m": [
+      "building_blocks/walters/subsets/aminobenzoic_100.ids",
+      "building_blocks/walters/subsets/primary_amines_100.ids",
+      "building_blocks/walters/subsets/carboxylic_acids_100.ids"
+    ]
+  }
+}

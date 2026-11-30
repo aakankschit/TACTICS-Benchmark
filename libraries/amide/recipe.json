@@ -1,0 +1,23 @@
+{
+  "reaction": "amide",
+  "components": [
+    {
+      "role": "primary_amines",
+      "pool": "building_blocks/walters/primary_amines_ok.smi"
+    },
+    {
+      "role": "carboxylic_acids",
+      "pool": "building_blocks/walters/carboxylic_acids_ok.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "libraries/amide/reagents/amide_reagent_0.smi",
+      "libraries/amide/reagents/amide_reagent_1.smi"
+    ],
+    "walters-1m": [
+      "building_blocks/walters/subsets/primary_amines_1000.ids",
+      "building_blocks/walters/subsets/carboxylic_acids_1000.ids"
+    ]
+  }
+}

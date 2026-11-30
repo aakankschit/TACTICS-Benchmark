@@ -1,0 +1,9 @@
+{
+  "reaction": "quinazoline",
+  "components": [
+    {"role": "aminobenzoic", "pool": "building_blocks/walters/aminobenzoic_ok.smi"},
+    {"role": "primary_amines", "pool": "building_blocks/walters/primary_amines_ok.smi"},
+    {"role": "carboxylic_acids", "pool": "building_blocks/walters/carboxylic_acids_ok.smi"}
+  ],
+  "profiles": {}
+}

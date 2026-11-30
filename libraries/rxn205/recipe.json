@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn205",
+  "components": [
+    {
+      "role": "alcohols",
+      "pool": "libraries/rxn205/reagents/rxn205_reagent_0.smi"
+    },
+    {
+      "role": "phenols",
+      "pool": "libraries/rxn205/reagents/rxn205_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

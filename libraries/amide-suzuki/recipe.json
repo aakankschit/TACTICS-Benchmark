@@ -1,0 +1,24 @@
+{
+  "reaction": "amide-suzuki",
+  "components": [
+    {
+      "role": "boronic_acids",
+      "pool": "libraries/amide-suzuki/reagents/amide-suzuki_reagent_0.smi"
+    },
+    {
+      "role": "bromoarylamines",
+      "pool": "libraries/amide-suzuki/reagents/amide-suzuki_reagent_1.smi"
+    },
+    {
+      "role": "carboxylic_acids",
+      "pool": "libraries/amide-suzuki/reagents/amide-suzuki_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}
