@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn203",
+  "components": [
+    {
+      "role": "amines_0",
+      "pool": "libraries/rxn203/reagents/rxn203_reagent_0.smi"
+    },
+    {
+      "role": "amines_1",
+      "pool": "libraries/rxn203/reagents/rxn203_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

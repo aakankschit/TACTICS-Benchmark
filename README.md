@@ -1,25 +1,92 @@
 # TACTICS-Benchmark
 
-Reference data for benchmarking combinatorial-library search methods.
+Build a combinatorial library by choosing a reaction and the building blocks for
+each reactant position. The catalog has 26 entries. The original 24 TACTICS
+benchmarks have a named `benchmark` selection and 28 optional reference score
+sets. Two additional entries define the full Walters libraries for on-demand
+enumeration.
 
-Twenty-four combinatorial libraries with exhaustively computed reference scores:
-**20 ROCS** shape-similarity libraries and **4 docking** libraries, the latter scored
-by two engines each. Twenty-eight score sets in all, covering roughly 87 million
-scored products.
+| Full library | Ordered building blocks | Theoretical combinations |
+|---|---|---:|
+| [walters-amide](libraries/walters-amide/MANIFEST.md) | 13,842 primary amines × 4,214 carboxylic acids | 58,330,188 |
+| [walters-quinazoline](libraries/walters-quinazoline/MANIFEST.md) | 376 aminobenzoic reagents × 13,842 primary amines × 4,214 carboxylic acids | 21,932,150,688 |
 
-Every library folder is self-contained. It holds the reagents that build the
-library, the reference scores, a `MANIFEST.md` describing both, and for docking
-libraries the protein structures and design units used to produce the scores.
+## Make a library
+
+Install [Git LFS](https://git-lfs.com) for the shared Walters reagent files.
+Run the recipe commands below from the repository root
+with Python 3.11 or later. Listing, inspecting and preparing recipes use the
+Python standard library.
+
+```bash
+git lfs install
+git clone https://github.com/aakankschit/TACTICS-Benchmark.git
+cd TACTICS-Benchmark
+python3 recipe.py list
+python3 recipe.py show walters-amide
+python3 recipe.py prepare walters-amide --sizes 8 5 --seed 42 --out runs/amide-demo
+```
+
+This selects eight primary amines and five carboxylic acids. The run directory
+contains two ordered `.smi` files, the TACTICS `reaction.json` configuration, and
+a `selection.json` with counts and checksums. These files are sufficient to move
+the selection to another machine. To enumerate its 40 combinations, run the
+following in a Python environment with TACTICS.
+
+```bash
+python3 -m pip install chem-tactics==1.2.0
+python3 recipe.py enumerate runs/amide-demo
+```
+
+Open `runs/amide-demo/enumeration/products.csv` for the product codes and SMILES.
+The same directory contains `failures.csv` and a summary with counts and software
+versions. TACTICS sampling can use the prepared reagents and reaction directly.
+
+### Choose a selection
+
+| Profile | When to use it |
+|---|---|
+| `benchmark` (default for the 24 scored libraries) | Recreate a TACTICS benchmark or draw a smaller subset from its scored input space. Individual combinations can lack scores. |
+| `full` (default for the two Walters entries) | Use all building blocks available for each role in the card, or sample a new library from those pools. |
+| `walters-1m` (amide and quinazoline) | Recreate the exact component lists in Walters’s original one-million-combination ROCS examples. |
+
+| Library | TACTICS benchmark | Full pool dimensions | Full combinations |
+|---|---:|---:|---:|
+| Amide | 10,000 × 1,000 | 13,842 × 4,214 | 58,330,188 |
+| Quinazoline | 376 × 177 × 300 | 376 × 13,842 × 4,214 | 21,932,150,688 |
+| Niementowski | 100 × 100 × 100 | 376 × 13,842 × 4,214 | 21,932,150,688 |
+
+The quinazoline docking and Niementowski ROCS cards share a reaction SMARTS and
+the full pools. Each retains its own benchmark inputs and score tables. For the
+other 21 cards, the largest pools currently distributed are their benchmark inputs.
+Reference scores apply to product codes present in the corresponding benchmark
+table. Products drawn from the larger pools often require new scoring.
+
+```bash
+# Recreate the original quinazoline docking inputs without enumerating 19,965,600 combinations.
+python3 recipe.py prepare quinazoline --profile benchmark --out runs/quinazoline-benchmark
+
+# Preview a subset of the original Walters ROCS selection.
+python3 recipe.py show quinazoline --profile walters-1m --sizes 10 8 6 --seed 7
+```
+
+For selection by ID, examples of loading a run into TACTICS, and the plan for
+adding datasets, see the [recipe and contributor guide](docs/recipes.md).
+The imported pools have a pinned [source record and license](building_blocks/walters/README.md).
 
 ## Layout
 
 ```
-reactions.csv              reaction SMARTS for all 24 libraries, keyed by folder name
+reactions.csv              24 reaction SMARTS, referenced by key from each recipe
+recipe.py                  list, show, prepare and enumerate recipes
+building_blocks/<source>/  shared full pools, provenance and named subset IDs
 libraries/<name>/
+├── recipe.json            reaction, ordered roles, pools and named selections
 ├── MANIFEST.md            components, schema, score ranges, provenance, caveats
-├── reagents/              one .smi per component, "<SMILES> <name>" per line
-├── scores/                reference scores as Parquet
+├── reagents/              original TACTICS benchmark inputs
+├── scores/                optional reference scores as Parquet
 └── receptors/             docking libraries only: .oedu design units + source .pdb
+runs/                      locally generated selections and products (Git-ignored)
 ```
 
 ## Docking libraries
@@ -87,21 +154,22 @@ pl.read_parquet("libraries/orru/scores/orru.parquet")
 Product codes in both are the reagent names joined by underscores, in component
 order, so a code maps back to the exact reagents that built it.
 
-## Large files
+## Download reference scores or design units
 
-The score Parquets total about 3.3 GB and 24 of the 28 exceed GitHub's 100 MB
-per-file limit, so they are tracked with [Git LFS](https://git-lfs.com). Install it
-before cloning or the Parquets arrive as text pointers:
-
-```bash
-git lfs install
-git clone https://github.com/aakankschit/TACTICS-Benchmark.git
-```
-
-To take the structure and manifests without the bulk data:
+The default clone with Git LFS installed downloads the three Walters building-block
+files (528,327 bytes total) alongside the recipes. The repository’s
+Git LFS settings leave the 3.3 GB of score Parquets and the binary OpenEye design
+units as pointers until requested. With [Git LFS](https://git-lfs.com) installed,
+fetch a single score set, a receptor directory, or all reference assets.
 
 ```bash
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/aakankschit/TACTICS-Benchmark.git
+git lfs install --local
+# Restore just the Walters inputs after a clone that skipped LFS downloads.
+git lfs pull -I "building_blocks/walters/*_ok.smi" -X ""
+git lfs pull -I "libraries/amide/scores/amide.parquet" -X ""
+git lfs pull -I "libraries/amide/receptors/*.oedu" -X ""
+# To retrieve every LFS asset:
+git lfs pull -I "" -X ""
 ```
 
 ## Known limitations

@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn206",
+  "components": [
+    {
+      "role": "alcohols",
+      "pool": "libraries/rxn206/reagents/rxn206_reagent_0.smi"
+    },
+    {
+      "role": "sulfonamides",
+      "pool": "libraries/rxn206/reagents/rxn206_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

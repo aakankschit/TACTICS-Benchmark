@@ -1,0 +1,24 @@
+{
+  "reaction": "mannich",
+  "components": [
+    {
+      "role": "secondary_amines",
+      "pool": "libraries/mannich/reagents/mannich_reagent_0.smi"
+    },
+    {
+      "role": "aldehydes",
+      "pool": "libraries/mannich/reagents/mannich_reagent_1.smi"
+    },
+    {
+      "role": "ketones",
+      "pool": "libraries/mannich/reagents/mannich_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}

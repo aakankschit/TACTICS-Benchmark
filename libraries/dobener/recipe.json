@@ -1,0 +1,24 @@
+{
+  "reaction": "dobener",
+  "components": [
+    {
+      "role": "arylamines",
+      "pool": "libraries/dobener/reagents/dobener_reagent_0.smi"
+    },
+    {
+      "role": "aldehydes",
+      "pool": "libraries/dobener/reagents/dobener_reagent_1.smi"
+    },
+    {
+      "role": "ketoesters",
+      "pool": "libraries/dobener/reagents/dobener_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}

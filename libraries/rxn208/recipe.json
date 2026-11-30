@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn208",
+  "components": [
+    {
+      "role": "aryl_halides",
+      "pool": "libraries/rxn208/reagents/rxn208_reagent_0.smi"
+    },
+    {
+      "role": "amines",
+      "pool": "libraries/rxn208/reagents/rxn208_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

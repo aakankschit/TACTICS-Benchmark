@@ -4,11 +4,14 @@
 # OpenEye design units: binary.
 *.oedu filter=lfs diff=lfs merge=lfs -text
 
-# Text data kept in plain git so it stays diffable and greppable.
+# Text data, including historical TACTICS reagent lists.
 *.smi  text
 *.pdb  text
 *.sdf  text
 *.md   text
+
+# Preserve the exact upstream bytes of the three shared Walters reagent pools.
+building_blocks/walters/*_ok.smi filter=lfs diff=lfs merge=lfs -text
 
 # reactions.csv is a verbatim mirror of the canonical source: store the bytes
 # exactly as they are, including its CRLF line endings.

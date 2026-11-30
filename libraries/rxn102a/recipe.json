@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn102a",
+  "components": [
+    {
+      "role": "aryl_bromides",
+      "pool": "libraries/rxn102a/reagents/rxn102a_reagent_0.smi"
+    },
+    {
+      "role": "amines",
+      "pool": "libraries/rxn102a/reagents/rxn102a_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

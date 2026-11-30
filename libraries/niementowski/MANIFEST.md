@@ -2,6 +2,11 @@
 
 ROCS shape-similarity benchmark library
 
+Use the `benchmark` profile for the 100 × 100 × 100 ROCS inputs described below.
+The `full` profile uses the larger pools shared with the quinazoline docking
+recipe. The scores in this manifest belong to the Niementowski ROCS campaign.
+[Niementowski recipe](recipe.json)
+
 ## Reaction
 
 Reaction id `niementowski` in the repository-root `reactions.csv`.

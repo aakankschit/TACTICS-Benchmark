@@ -1,0 +1,24 @@
+{
+  "reaction": "adenine",
+  "components": [
+    {
+      "role": "amidines",
+      "pool": "libraries/adenine/reagents/adenine_reagent_0.smi"
+    },
+    {
+      "role": "isocyanide_derivatives",
+      "pool": "libraries/adenine/reagents/adenine_reagent_1.smi"
+    },
+    {
+      "role": "aldehydes",
+      "pool": "libraries/adenine/reagents/adenine_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "reaction": "groebke-blackburn-bienayme",
+  "components": [
+    {
+      "role": "aminoazines",
+      "pool": "libraries/groebke-blackburn-bienayme/reagents/groebke-blackburn-bienayme_reagent_0.smi"
+    },
+    {
+      "role": "aldehydes",
+      "pool": "libraries/groebke-blackburn-bienayme/reagents/groebke-blackburn-bienayme_reagent_1.smi"
+    },
+    {
+      "role": "isocyanides",
+      "pool": "libraries/groebke-blackburn-bienayme/reagents/groebke-blackburn-bienayme_reagent_2.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all",
+      "all"
+    ]
+  }
+}

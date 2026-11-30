@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn101",
+  "components": [
+    {
+      "role": "amines",
+      "pool": "libraries/rxn101/reagents/rxn101_reagent_0.smi"
+    },
+    {
+      "role": "acyl_donors",
+      "pool": "libraries/rxn101/reagents/rxn101_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}

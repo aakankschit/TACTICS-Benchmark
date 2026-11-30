@@ -1,0 +1,19 @@
+{
+  "reaction": "rxn108b",
+  "components": [
+    {
+      "role": "bromides",
+      "pool": "libraries/rxn108b/reagents/rxn108b_reagent_0.smi"
+    },
+    {
+      "role": "terminal_alkynes",
+      "pool": "libraries/rxn108b/reagents/rxn108b_reagent_1.smi"
+    }
+  ],
+  "profiles": {
+    "benchmark": [
+      "all",
+      "all"
+    ]
+  }
+}
