@@ -193,9 +193,34 @@ Each library's `MANIFEST.md` carries the detail.
 
 ## Provenance
 
-Scores were produced with OMEGA 6.1.1.1 and FRED/HYBRID 4.3.4.1. The docking
-parameters are recorded in each docking library's manifest.
+- **ROCS libraries (20 libraries, 109 queries each):** Reagent sets, reaction
+  SMARTS, and exhaustive ROCS TanimotoCombo score tables were adopted unchanged
+  from Zhao et al. (*J. Cheminform.* 2025, 17, 154;
+  [DOI: 10.1186/s13321-025-01105-1](https://doi.org/10.1186/s13321-025-01105-1)),
+  released under the MIT License at
+  [PatWalters/TS_2025](https://github.com/PatWalters/TS_2025), building on
+  Klarich et al. (*J. Chem. Inf. Model.* 2024, 64, 1158–1171;
+  [PatWalters/TS](https://github.com/PatWalters/TS)).
+- **Full Walters amide and quinazoline building-block pools:** Imported under
+  the MIT License from [PatWalters/rws_ts_benchmark](https://github.com/PatWalters/rws_ts_benchmark)
+  (revision `c5e7b47`); see [building_blocks/walters/README.md](building_blocks/walters/README.md).
+- **Docking libraries (4 chemistries, FRED and HYBRID):** Scores were produced
+  with OMEGA 6.1.1.1 and FRED/HYBRID 4.3.4.1. Docking parameters and source PDB
+  structures (`2ZFF`, `2ZDT`, `4EIY`; CC0 1.0 via RCSB PDB) are recorded in
+  each docking library's manifest.
 
 `reactions.csv` is a verbatim copy of the canonical file used for the docking
 manuscript. All 24 reactions were validated against the reagents shipped here: each
 one parses, matches its component count, and produces products.
+
+## License
+
+This repository uses a dual license so code and data are covered cleanly:
+
+- **Code and scripts** (`recipe.py`, `tests/`, tooling): [MIT License](LICENSE).
+- **Original data, manifests, and newly generated docking score tables:**
+  [CC BY 4.0](DATA-LICENSE).
+- **Redistributed third-party datasets and structures:** Retain their original
+  licenses and copyright notices; see
+  [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for full notices and
+  citations.
